@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package packagerversion="1.10.15" version="2.0" xmlns="http://pear.php.net/dtd/package-2.0" xmlns:tasks="http://pear.php.net/dtd/tasks-1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pear.php.net/dtd/tasks-1.0 http://pear.php.net/dtd/tasks-1.0.xsd http://pear.php.net/dtd/package-2.0 http://pear.php.net/dtd/package-2.0.xsd">
+ <name>pledge</name>
+ <channel>pecl.php.net</channel>
+ <summary>OpenBSD&apos;s pledge / unveil support</summary>
+ <description>This is a PHP extension that adds support for OpenBSD&apos;s pledge and unveil system calls.</description>
+ <lead>
+  <name>Tom Van Looy</name>
+  <user>tvlooy</user>
+  <email>tom@ctors.net</email>
+  <active>yes</active>
+ </lead>
+ <date>2026-12-03</date>
+ <time>23:45:51</time>
+ <version>
+  <release>2.2.0</release>
+  <api>2.2.0</api>
+ </version>
+ <stability>
+  <release>stable</release>
+  <api>stable</api>
+ </stability>
+ <license uri="https://github.com/tvlooy/php-pledge/blob/master/LICENSE">ISC License</license>
+ <notes>
+- improve robustness of INI parsing and error handling
+- override sapi_module.activate to apply pledge/unveil before request parsing
+ </notes>
+ <contents>
+  <dir name="/">
+   <file md5sum="cf3fc8a40421133e8dd86344bd438c30" name="tests/pledge_dns_lookup.phpt" role="test" />
+   <file md5sum="811804b521843190458b5d0f6000180e" name="tests/pledge_increase_permissions.phpt" role="test" />
+   <file md5sum="1151359e7f5b6edb3af4347bbbf72794" name="tests/pledge_invalid_promise.phpt" role="test" />
+   <file md5sum="6faf78148905df73197009b4bac40e32" name="tests/pledge_read_file.phpt" role="test" />
+   <file md5sum="97d3475e11883cdc7b6bad18fdefe508" name="tests/pledge_unix_socket.phpt" role="test" />
+   <file md5sum="e8ef582548359e0c2b14bf9779a081fd" name="tests/pledge_violation.phpt" role="test" />
+   <file md5sum="c14ae4394d723f58a9a9d3f277f13075" name="tests/unveil_current_dir.phpt" role="test" />
+   <file md5sum="75c3add46c58e3f98ca3b64876f08d4f" name="tests/unveil_increase_attempt.phpt" role="test" />
+   <file md5sum="51bec11219690c097c504c2fb81e5a69" name="tests/unveil_pledge.phpt" role="test" />
+   <file md5sum="f01818e9d0d17013fab64a4721568801" name="tests/unveil_readonly.phpt" role="test" />
+   <file md5sum="f0af9598880e8b6f8ae27eb0d7c04990" name="tests/reflection.phpt" role="test" />
+   <file md5sum="f803d9ffea84e2d2041465867b26827d" name="tests/unveil_lock.phpt" role="test" />
+   <file md5sum="c85162509ce969ef6b6920a8ca9b966d" name="tests/unveil_enoent.phpt" role="test" />
+   <file md5sum="295989a7a5dfb384be83d2756ed16347" name="tests/unveil_einval.phpt" role="test" />
+   <file md5sum="4519ad4f62f0ef32c0bfb91a3bc7b8af" name="tests/ini_pledge_promises.phpt" role="test" />
+   <file md5sum="6cb10faa4973b4733915de0d56976d68" name="tests/ini_unveil.phpt" role="test" />
+   <file md5sum="ebdf29e5cfdc6f7b0ef170226da9dcbc" name="tests/pledge_null_args.phpt" role="test" />
+   <file md5sum="5a44ed1b3fed705117a7802b1fc711e5" name="tests/pledge_execpromises.phpt" role="test" />
+   <file md5sum="ae3aa5b9bf4209860bf7e2be4f20e3f2" name="tests/exception_hierarchy.phpt" role="test" />
+   <file md5sum="603832782ef93d28cea8ea4f168692dd" name="LICENSE" role="doc" />
+   <file md5sum="568201c33ba97d10fe0c367da08d7eb5" name="README.md" role="doc" />
+   <file md5sum="4a4a7cb792a50575fc61fa90f6b7ba3e" name="config.m4" role="src" />
+   <file md5sum="92c12be6df4447bba005001c200c6a23" name="php_pledge.h" role="src" />
+   <file md5sum="6050a8bd9b37cb1ae38a1f2815f068b5" name="pledge.c" role="src" />
+  </dir>
+ </contents>
+ <dependencies>
+  <required>
+   <php>
+    <min>7.0.0</min>
+   </php>
+   <pearinstaller>
+    <min>1.10</min>
+   </pearinstaller>
+  </required>
+ </dependencies>
+ <providesextension>pledge</providesextension>
+ <extsrcrelease />
+ <changelog>
+  <release>
+   <date>2023-11-22</date>
+   <version>
+    <release>2.1.2</release>
+    <api>2.1.2</api>
+   </version>
+   <stability>
+    <release>stable</release>
+    <api>stable</api>
+   </stability>
+   <license uri="https://github.com/tvlooy/php-pledge/blob/master/LICENSE">ISC License</license>
+   <notes>
+- rename ini settings
+   </notes>
+  </release>
+  <release>
+   <date>2023-11-21</date>
+   <version>
+    <release>2.1.1</release>
+    <api>2.1.1</api>
+   </version>
+   <stability>
+    <release>stable</release>
+    <api>stable</api>
+   </stability>
+   <license uri="https://github.com/tvlooy/php-pledge/blob/master/LICENSE">ISC License</license>
+   <notes>
+- set the ini values on runtime init, so we use set them with php_admin_value in fpm config
+   </notes>
+  </release>
+  <release>
+   <date>2023-11-20</date>
+   <version>
+    <release>2.1.0</release>
+    <api>2.1.0</api>
+   </version>
+   <stability>
+    <release>stable</release>
+    <api>stable</api>
+   </stability>
+   <license uri="https://github.com/tvlooy/php-pledge/blob/master/LICENSE">ISC License</license>
+   <notes>
+- add support for openbsd.promises, openbsd.execpromises and openbsd.unveil ini directives
+   </notes>
+  </release>
+  <release>
+   <date>2022-10-07</date>
+   <version>
+    <release>2.0.3</release>
+    <api>2.0.3</api>
+   </version>
+   <stability>
+    <release>stable</release>
+    <api>stable</api>
+   </stability>
+   <license uri="https://github.com/tvlooy/php-pledge/blob/master/LICENSE">ISC License</license>
+   <notes>
+- handle EFAULT errors
+   </notes>
+  </release>
+  <release>
+   <date>2018-10-13</date>
+   <version>
+    <release>2.0.2</release>
+    <api>2.0.2</api>
+   </version>
+   <stability>
+    <release>stable</release>
+    <api>stable</api>
+   </stability>
+   <license uri="https://github.com/tvlooy/php-pledge/blob/master/LICENSE">ISC License</license>
+   <notes>
+- correct reflection information
+   </notes>
+  </release>
+  <release>
+   <date>2016-10-12</date>
+   <version>
+    <release>2.0.1</release>
+    <api>2.0.1</api>
+   </version>
+   <stability>
+    <release>stable</release>
+    <api>stable</api>
+   </stability>
+   <license uri="https://github.com/tvlooy/php-pledge/blob/master/LICENSE">ISC License</license>
+   <notes>
+- add unveil test
+   </notes>
+  </release>
+  <release>
+   <date>2016-10-04</date>
+   <version>
+    <release>2.0.0</release>
+    <api>2.0.0</api>
+   </version>
+   <stability>
+    <release>stable</release>
+    <api>stable</api>
+   </stability>
+   <license uri="https://github.com/tvlooy/php-pledge/blob/master/LICENSE">ISC License</license>
+   <notes>
+- add execpromises support to pledge()
+- add unveil()
+   </notes>
+  </release>
+  <release>
+   <date>2016-05-12</date>
+   <version>
+    <release>1.0.0</release>
+    <api>1.0.0</api>
+   </version>
+   <stability>
+    <release>stable</release>
+    <api>stable</api>
+   </stability>
+   <license uri="https://github.com/tvlooy/php-pledge/blob/master/LICENSE">ISC License</license>
+   <notes>
+- add pledge()
+   </notes>
+  </release>
+ </changelog>
+</package>
