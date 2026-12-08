@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package packagerversion="1.10.18" version="2.0" xmlns="http://pear.php.net/dtd/package-2.0" xmlns:tasks="http://pear.php.net/dtd/tasks-1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pear.php.net/dtd/tasks-1.0 http://pear.php.net/dtd/tasks-1.0.xsd http://pear.php.net/dtd/package-2.0 http://pear.php.net/dtd/package-2.0.xsd">
+ <name>bsdiff</name>
+ <channel>pecl.php.net</channel>
+ <summary>The bsdiff extension for PHP</summary>
+ <description>A PHP extension to build and apply patches to binary files.</description>
+ <lead>
+  <name>Demin Yin</name>
+  <user>deminy</user>
+  <email>deminy@php.net</email>
+  <active>yes</active>
+ </lead>
+ <date>2026-12-07</date>
+ <time>21:03:10</time>
+ <version>
+  <release>0.3.0</release>
+  <api>0.1.0</api>
+ </version>
+ <stability>
+  <release>stable</release>
+  <api>stable</api>
+ </stability>
+ <license uri="https://opensource.org/license/bsd-3-clause">BSD-3-Clause AND BSD-2-Clause</license>
+ <notes>
+- Relicense under BSD-3-Clause (the bundled bsdiff library stays BSD-2-Clause).
+- Support PHP 8.6.
+- bsdiff_patch(): reject diff files that do not fit in memory (fixes a heap overflow on 32-bit platforms), truncated or corrupted diff files, and diff files with extra compressed data; limit the work crafted diff files can cause, and stop once max_execution_time is exceeded.
+- bsdiff_diff() and bsdiff_patch(): throw a BsdiffException instead of a fatal error when memory_limit is too low; throw on directories and read errors instead of treating them as empty files.
+- Remove partially written output files on failure, but never existing files, symbolic links, or devices.
+- bsdiff_patch(): set the new file&apos;s permissions through the file descriptor, without setuid/setgid/sticky bits, and leave existing non-regular or linked outputs alone.
+- Use the low-level bzip2 API with emalloc/efree, so bzip2 memory counts against memory_limit: bsdiff_diff() now needs a memory_limit of at least about 11 MB, bsdiff_patch() about 6 MB.
+- Some error messages changed; see CHANGELOG.md.
+ </notes>
+ <contents>
+  <dir name="/">
+   <file md5sum="184fe33716a154afab805b5192a4e368" name="tests/001_is_loaded.phpt" role="test" />
+   <file md5sum="efb38a69eb7bb6c22d39318084eff1e2" name="tests/002_basic.phpt" role="test" />
+   <file md5sum="140a73e980547cc77d3232504bb17490" name="tests/003_bsdiff_exceptions.phpt" role="test" />
+   <file md5sum="23bf8cdf124ff0c6322ac25a01429cd7" name="tests/004_bspatch_exceptions.phpt" role="test" />
+   <file md5sum="50c0bf0c100c72a2496a1c81758082f7" name="tests/005_memory_usage.phpt" role="test" />
+   <file md5sum="8208faf20fd4158b56d4cc2f4baaa5f0" name="tests/006_bsdiff_memory_leaks.phpt" role="test" />
+   <file md5sum="9619f3a1c3bed21c511cc48961b00f36" name="tests/007_bspatch_memory_leaks.phpt" role="test" />
+   <file md5sum="fbc57b1aa341158833072db4a7a3fba3" name="tests/008_bsdiff_binary_roundtrip.phpt" role="test" />
+   <file md5sum="959d90c13f80fd887d7e14395050d93d" name="tests/009_bspatch_binary_roundtrip.phpt" role="test" />
+   <file md5sum="d4e5ce16d1e9a5a34b12d032a37c09f1" name="tests/010_bsdiff_diff_memory_exhausted.phpt" role="test" />
+   <file md5sum="e0d6d3e4a0b78bf8d6a6034c84738e4d" name="tests/011_bsdiff_patch_memory_exhausted.phpt" role="test" />
+   <file md5sum="768b27fc2d8bbe6c5e617a03ad83f752" name="tests/012_bspatch_invalid_length.phpt" role="test" />
+   <file md5sum="15869c38c3b4182dba1031361f9b2ac8" name="tests/013_directory_input.phpt" role="test" />
+   <file md5sum="fcaebf0bbee00627fceb79bb0a245904" name="tests/014_bspatch_permissions.phpt" role="test" />
+   <file md5sum="8db70a57a45948b5de2f418746869f35" name="tests/015_bspatch_corrupted_data.phpt" role="test" />
+   <file md5sum="40d1fb8a946bb625a3fa13411102d990" name="tests/016_bspatch_zero_progress_control_data.phpt" role="test" />
+   <file md5sum="c85b9388cfa541892bb7e7fee1eee253" name="tests/017_bspatch_invalid_length_32bit.phpt" role="test" />
+   <file md5sum="259efee14df02e5acaa155419e4bab5b" name="tests/018_stream_wrappers.phpt" role="test" />
+   <file md5sum="14d57dbb69f71e683027568e191b4100" name="tests/019_bsdiff_existing_output_kept.phpt" role="test" />
+   <file md5sum="2081081f6477fa3a319818e996ca8760" name="tests/020_bsdiff_symlink_output_kept.phpt" role="test" />
+   <file md5sum="cd80319606725e34af9b04564ae1318e" name="tests/021_bspatch_header_only.phpt" role="test" />
+   <file md5sum="bcdc21b779c0d2ac7e7ea46db7507cfc" name="tests/022_bspatch_memory_limit_boundary.phpt" role="test" />
+   <file md5sum="dd8a02c3b5a907d7d4129a361df753ef" name="tests/023_bspatch_permissions_links.phpt" role="test" />
+   <file md5sum="cc8447d2aa4f4344428e8c7bf0534ee2" name="tests/024_bspatch_small_memory_limit.phpt" role="test" />
+   <file md5sum="9895480b529966ab1b2070299ec9ad4d" name="tests/025_bspatch_dangling_symlink_output.phpt" role="test" />
+   <file md5sum="8137392bfcd32bb958bf07cfecca9846" name="tests/026_write_failure_device_kept.phpt" role="test" />
+   <file md5sum="b23f2d538d4f480fba72f145e304a61b" name="tests/027_bsdiff_memory_limit_boundary.phpt" role="test" />
+   <file md5sum="6a72ae278cdf727767145ab3b7963019" name="tests/028_bspatch_max_execution_time.phpt" role="test" />
+   <file md5sum="5299b317810867875bb4853c72d407dc" name="bsdiff.c" role="src" />
+   <file md5sum="ecd28c93af89ccb05d2eb4827d921417" name="bsdiff.h" role="src" />
+   <file md5sum="35232eec3e66135b1f63f132031807db" name="bspatch.c" role="src" />
+   <file md5sum="3a7a67209de1c55009ab80325420b12b" name="bspatch.h" role="src" />
+   <file md5sum="10ed96a3288dc22169b3037a500272af" name="config.m4" role="src" />
+   <file md5sum="c13c81453f17f85f5d40831179ebaf1b" name="config.w32" role="src" />
+   <file md5sum="f335debb459c2dcede3e9d5675a4513c" name="php_bsdiff.c" role="src" />
+   <file md5sum="4abbb83efa04d28ad749ccc60f482408" name="php_bsdiff.h" role="src" />
+   <file md5sum="4e40728b61962313c796fe3770c60fa4" name="php_bsdiff.stub.php" role="src" />
+   <file md5sum="8fe67b0ebb7901b5b49ce51b4e614468" name="php_bsdiff_arginfo.h" role="src" />
+   <file md5sum="c90ac2b012cdac065a48d493e170e3ba" name="CHANGELOG.md" role="doc" />
+   <file md5sum="c0283e1eb6aa8bebcc349916be6f6e85" name="composer.json" role="doc" />
+   <file md5sum="86b37b2c00cb93673ccac4c7dd69fe0e" name="LICENSE" role="doc" />
+   <file md5sum="4c34f3dd8998bea335222d35b7b9a373" name="README.md" role="doc" />
+  </dir>
+ </contents>
+ <dependencies>
+  <required>
+   <php>
+    <min>7.2.0</min>
+   </php>
+   <pearinstaller>
+    <min>1.4.3</min>
+   </pearinstaller>
+  </required>
+ </dependencies>
+ <providesextension>bsdiff</providesextension>
+ <extsrcrelease>
+  <configureoption default="/usr" name="with-bz2" prompt="BZip2 installation prefix" />
+ </extsrcrelease>
+ <changelog>
+  <release>
+   <date>2026-06-24</date>
+   <version>
+    <release>0.2.1</release>
+    <api>0.1.0</api>
+   </version>
+   <stability>
+    <release>stable</release>
+    <api>stable</api>
+   </stability>
+   <license uri="http://www.php.net/license">PHP License</license>
+   <notes>
+- Add composer.json for installation via PIE (PHP Installer for Extensions).
+   </notes>
+  </release>
+  <release>
+   <date>2026-05-05</date>
+   <version>
+    <release>0.2.0</release>
+    <api>0.1.0</api>
+   </version>
+   <stability>
+    <release>stable</release>
+    <api>stable</api>
+   </stability>
+   <license uri="http://www.php.net/license">PHP License</license>
+   <notes>
+- Use emalloc/efree for internal allocations so bsdiff respects memory_limit and is visible to PHP&apos;s memory tracking.
+- Replace POSIX file I/O with PHP streams and consolidate cleanup.
+- Explicit binary-mode flag (&quot;wb&quot;/&quot;rb&quot;) for diff files, fixing potential corruption on Windows.
+- Improve BZip2 auto-detection in config.m4.
+- Add PHP 8.3, 8.4, and 8.5 to CI matrix.
+   </notes>
+  </release>
+  <release>
+   <date>2022-10-12</date>
+   <version>
+    <release>0.1.2</release>
+    <api>0.1.0</api>
+   </version>
+   <stability>
+    <release>stable</release>
+    <api>stable</api>
+   </stability>
+   <license uri="http://www.php.net/license">PHP License</license>
+   <notes>
+- Add PECL configuration option &quot;with-bz2&quot;.
+- Include version numbers in phpinfo.
+   </notes>
+  </release>
+  <release>
+   <date>2022-10-07</date>
+   <version>
+    <release>0.1.1</release>
+    <api>0.1.0</api>
+   </version>
+   <stability>
+    <release>alpha</release>
+    <api>alpha</api>
+   </stability>
+   <license uri="http://www.php.net/license">PHP License</license>
+   <notes>
+First public release
+   </notes>
+  </release>
+ </changelog>
+</package>
