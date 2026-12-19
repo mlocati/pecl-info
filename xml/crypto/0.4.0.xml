@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<package packagerversion="1.10.13" version="2.0" xmlns="http://pear.php.net/dtd/package-2.0" xmlns:tasks="http://pear.php.net/dtd/tasks-1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pear.php.net/dtd/tasks-1.0                              http://pear.php.net/dtd/tasks-1.0.xsd                              http://pear.php.net/dtd/package-2.0                              http://pear.php.net/dtd/package-2.0.xsd">
+ <name>crypto</name>
+ <channel>pecl.php.net</channel>
+ <summary>Wrapper for OpenSSL Crypto Library</summary>
+ <description>This package provides an objective wrapper for OpenSSL Crypto Library</description>
+ <lead>
+  <name>Jakub Zelenka</name>
+  <user>bukka</user>
+  <email>bukka@php.net</email>
+  <active>yes</active>
+ </lead>
+ <date>2026-12-19</date>
+ <time>14:46:13</time>
+ <version>
+  <release>0.4.0</release>
+  <api>0.4.0</api>
+ </version>
+ <stability>
+  <release>devel</release>
+  <api>devel</api>
+ </stability>
+ <license uri="https://www.php.net/license/">BSD-3-Clause</license>
+ <notes>
+* Set minimal OpenSSL version to 3.0
+* Set minimal PHP version to 7.4
+* Removed phpc dependency
+* Changed license to the Modified BSD License (BSD-3-Clause) that is used by PHP
+* Added support for PHP 8.6
+* Added stub files for generating of arginfo and class registration
+* Changed MAC class to be a wrapper of the OpenSSL EVP_MAC API supporting all MAC
+  algorithms (e.g. KMAC, GMAC, Poly1305)
+  - Removed HMAC and CMAC classes (see docs/reference/mac.md for migration)
+  - MAC no longer extends Hash and MACException no longer extends HashException
+  - MAC object cannot be updated after creating digest
+* Added support for CMAC keys that are longer than the cipher block size (e.g. AES-256)
+* Changed KDF class to be a wrapper of the OpenSSL EVP_KDF API supporting all KDF
+  algorithms (e.g. HKDF, scrypt, Argon2)
+  - Removed PBKDF2 and PBKDF2Exception classes (see docs/reference/kdf.md for migration)
+* Added Param class with constants for names of the KDF, MAC and key parameters
+* Added PrivateKey, PublicKey and DomainParameters classes for loading, generating and
+  exporting of keys (see docs/guide/keys.md)
+  - Keys can be loaded from a file or string in PEM, DER and PKCS#12 format or from
+    any location supported by OpenSSL store (e.g. PKCS#11 URI if there is a provider)
+  - All key algorithms available in OpenSSL providers are supported (e.g. RSA, DH, DSA,
+    EC, X25519, Ed25519, ML-KEM, ML-DSA)
+  - Shared secret can be derived using PrivateKey::derive (e.g. X25519, EC and DH)
+  - Shared secret can be encapsulated using PublicKey::encapsulate and decapsulated using
+    PrivateKey::decapsulate (RSA, EC and X25519 if OpenSSL 3.2+ is used and ML-KEM if
+    OpenSSL 3.5+ is used)
+  - Data can be signed using PrivateKey::sign and verified using PublicKey::verify (e.g. RSA,
+    EC, Ed25519 and ML-DSA)
+  - Data can be encrypted using PublicKey::encrypt and decrypted using PrivateKey::decrypt
+    (RSA and SM2)
+* Added support for ChaCha20, ChaCha20-Poly1305 and OCB mode (Cipher::MODE_OCB) in Cipher
+  and crypto.file stream
+* Added support for GCM-SIV mode (Cipher::MODE_GCM_SIV) in Cipher if OpenSSL 3.2+ is used
+* Added support for authenticated ciphers available only from OpenSSL providers (e.g. SM4-GCM)
+* Changed Cipher::hasMode to return true only for modes that are supported by Cipher
+* Added CryptoException::getOpenSSLErrors method returning OpenSSL errors that caused
+  the exception as OpenSSLError objects
+* Changed all classes except exceptions to be final
+* Added return types to all methods (since PHP 8.0)
+* Disallowed serialization of all classes except exceptions
+* Fixed OpenSSL errors being left in the queue shared with other extensions
+* Fixed stream ignoring failed decryption, reading, writing and flushing
+* Fixed stream authentication result being changed to success by the second flush
+* Changed failed authentication in stream to be reported as an error and to not return
+  the last read data
+* Changed stream tag option to be required for decryption in authenticated mode
+* Added check of the type and length of the stream tag and type of the stream AAD
+* Added reason of the failure to the stream warnings
+* Added support for stream errors API in PHP 8.6
+* Fixed crypto.file stream changing line endings and stopping at Ctrl-Z character on
+  Windows as the file was opened in text mode
+* Fixed Rand::loadFile returning -1 instead of throwing exception if the file cannot
+  be loaded
+* Added missing open_basedir check to Rand::loadFile and Rand::writeFile
+* Fixed misleading exception in Rand::writeFile if the file cannot be written
+* Fixed Base64::decode and Base64::decodeFinish ignoring incomplete data
+* Fixed memory leak in Base64::decode if the data are invalid
+* Fixed Cipher, Hash and crypto.file stream changing the case of the supplied algorithm
+  name variable
+* Fixed crash when using ciphers with unsupported mode (e.g. AES-WRAP) in Cipher and
+  crypto.file stream
+* Fixed Cipher::encryptFinish and Cipher::decryptFinish ignoring AAD if they are called
+  without any update
+* Fixed Cipher::decryptFinish not verifying tag in CCM mode if it is called without any
+  update
+* Fixed memory leak in Cipher::getTag if the tag cannot be retrieved
+* Fixed crash when cloning Cipher object with AAD set
+* Fixed fatal error when cloning Cipher object before initialization
+* Fixed lost tag length when cloning Cipher object
+* Fixed Cipher algorithm look up if the key size is a string
+* Fixed crash when unknown filter type is used in crypto.file stream
+* Fixed crash when including file using crypto.file stream
+* Fixed errors being emitted as warnings instead of exceptions after opening
+  crypto.file stream
+ </notes>
+ <contents>
+  <dir name="/">
+   <file md5sum="a38f32373a90da3c1dd137435a0fee8e" name="docs/index.md" role="doc" />
+   <file md5sum="959727b3644b78ee788bd6797460f64c" name="docs/guide/errors.md" role="doc" />
+   <file md5sum="069add2309b1363b55b0d5782361de04" name="docs/guide/installation.md" role="doc" />
+   <file md5sum="bade22a484605f0acf80f2e533f91747" name="docs/guide/keys.md" role="doc" />
+   <file md5sum="94ba2f5b3962beebefae304d15e619e0" name="docs/guide/streams.md" role="doc" />
+   <file md5sum="6801397cf1e381e50d299439ec0bead1" name="docs/reference/base64.md" role="doc" />
+   <file md5sum="f2d9261e22e0ebd8d6ba2c62abc7d8e6" name="docs/reference/cipher.md" role="doc" />
+   <file md5sum="51fcd41d968c33dcd4fa70fde2c88ae4" name="docs/reference/cryptoexception.md" role="doc" />
+   <file md5sum="4fdef52237d89569d5a162f423c77532" name="docs/reference/domainparameters.md" role="doc" />
+   <file md5sum="3ba296614dc0b81c533e4e3410921ae3" name="docs/reference/encapsulation.md" role="doc" />
+   <file md5sum="e6a83bd9b3ecfc3cba3e6faa51bb2d95" name="docs/reference/hash.md" role="doc" />
+   <file md5sum="7104c1498247de0904954f2e2b793b6c" name="docs/reference/kdf.md" role="doc" />
+   <file md5sum="e5e8e9f614a8d15d262dd69cb6d86819" name="docs/reference/mac.md" role="doc" />
+   <file md5sum="400e7111299e573df5c89722352bf3ae" name="docs/reference/opensslerror.md" role="doc" />
+   <file md5sum="55a8cd0b740939c3e974d96adab85adb" name="docs/reference/param.md" role="doc" />
+   <file md5sum="b05f3e9b68cd31e4a33fd85bb2fb164e" name="docs/reference/pkey.md" role="doc" />
+   <file md5sum="05f80e3baeda9b34675a2e19a615dba8" name="docs/reference/privatekey.md" role="doc" />
+   <file md5sum="b3d0645e0a094bf79dc52ccb19751149" name="docs/reference/publickey.md" role="doc" />
+   <file md5sum="f6933fb9e79d2fecf7861439ae53568e" name="docs/reference/rand.md" role="doc" />
+   <file md5sum="2325e6d203b313c8a028dd2b6f240844" name="examples/cipher.php" role="doc" />
+   <file md5sum="ab933dcfb74398310413b340c75453d7" name="examples/gcm.php" role="doc" />
+   <file md5sum="c03a08cf5be02f78d3760c3ce92c5960" name="examples/hash.php" role="doc" />
+   <file md5sum="b1fcd41de955b6abd2ad171b4bb5e601" name="examples/kdf.php" role="doc" />
+   <file md5sum="6b305552939c76c30c85c1223adcbf04" name="examples/mac.php" role="doc" />
+   <file md5sum="199556c8713f6080417a2943c0e82a8d" name="examples/pkey.php" role="doc" />
+   <file md5sum="145cbc69684feab56a32f08aed8022f4" name="examples/rand.php" role="doc" />
+   <file md5sum="c6aaa068358efdf82be5c069b804b107" name="examples/stream_cipher_cbc.php" role="doc" />
+   <file md5sum="443f4e7e4d818168302b2377a8f11845" name="examples/stream_cipher_gcm.php" role="doc" />
+   <file md5sum="764781654f04bc77d662a9d13cd8b6f7" name="tests/pkey_data.inc" role="test" />
+   <file md5sum="ccc783e68f6b26eb186965e3fed6b0e6" name="tests/001.phpt" role="test" />
+   <file md5sum="364f6dc911765a23a2a442fdf938e12b" name="tests/Base64___clone_basic.phpt" role="test" />
+   <file md5sum="1f72e6b57ce682be13729d133344d484" name="tests/Base64___construct_basic.phpt" role="test" />
+   <file md5sum="11b6f7523a475a2a72ac0ee78954ab1a" name="tests/Base64_decodeFinish_basic.phpt" role="test" />
+   <file md5sum="04323bd87f74d30dff581ea796ae2b63" name="tests/Base64_decodeUpdate_basic.phpt" role="test" />
+   <file md5sum="c7a9c1cf8d8eabb7f5630d3793a90441" name="tests/Base64_decode_basic.phpt" role="test" />
+   <file md5sum="8b819308d82aa4d547e9a3dc391ddc6a" name="tests/Base64_decode_incomplete.phpt" role="test" />
+   <file md5sum="d13f33be8783b175fb95a636fcf4a112" name="tests/Base64_encodeFinish_basic.phpt" role="test" />
+   <file md5sum="98323f97f063d26358576cb6d66bcee2" name="tests/Base64_encodeUpdate_basic.phpt" role="test" />
+   <file md5sum="23a423b5f11a352a8a56c69459953346" name="tests/Base64_encode_basic.phpt" role="test" />
+   <file md5sum="74543e25f2a1e1cd7152fa8b5d0a690d" name="tests/Cipher___callStatic_basic.phpt" role="test" />
+   <file md5sum="e91bfd18964b6ca29bd49d87e7ec3f2a" name="tests/Cipher___clone_aead.phpt" role="test" />
+   <file md5sum="ec24d05dfa67fb10689398c10fd09a0c" name="tests/Cipher___clone_basic.phpt" role="test" />
+   <file md5sum="ca0c3ae448aec6d4b77fdd5c698b9ded" name="tests/Cipher___clone_early.phpt" role="test" />
+   <file md5sum="2ada243829cda58c42cba67d281d6ee0" name="tests/Cipher___construct_basic.phpt" role="test" />
+   <file md5sum="249dee9bd5a6ed4fdd925bb80f6329f0" name="tests/Cipher___construct_key_size.phpt" role="test" />
+   <file md5sum="f0412808d987810865bde6ff0f084dd3" name="tests/Cipher_aead_errors.phpt" role="test" />
+   <file md5sum="d3680cb16a27fefc132948c941fbaffc" name="tests/Cipher_aead_vectors.phpt" role="test" />
+   <file md5sum="d09a21730c35ed8506a51e1028cf019b" name="tests/Cipher_decryptFinish_basic.phpt" role="test" />
+   <file md5sum="918a3f2e02624d1eedde61807ca8d495" name="tests/Cipher_decryptInit_basic.phpt" role="test" />
+   <file md5sum="4fda680667756f87890dfa45f8fff820" name="tests/Cipher_decryptUpdate_basic.phpt" role="test" />
+   <file md5sum="8982ae893a38b49f7dfc4165b0c48710" name="tests/Cipher_decrypt_basic.phpt" role="test" />
+   <file md5sum="bec19a5b9fd4e900af7296fdae978075" name="tests/Cipher_encryptFinish_basic.phpt" role="test" />
+   <file md5sum="0b8b29c5e1e215a7d2b21e4b8e5710a9" name="tests/Cipher_encryptInit_basic.phpt" role="test" />
+   <file md5sum="61aa1088c298dcff6b8f508829303783" name="tests/Cipher_encryptUpdate_basic.phpt" role="test" />
+   <file md5sum="ff8ca19d313e2c94c7a7202d43888076" name="tests/Cipher_encrypt_basic.phpt" role="test" />
+   <file md5sum="bcea41a44a37f70c2abddc0c32d2460d" name="tests/Cipher_finish_no_update_aead.phpt" role="test" />
+   <file md5sum="66cb15f93369a752a554948fa9044533" name="tests/Cipher_gcm_siv.phpt" role="test" />
+   <file md5sum="51979c9261367740aadab2b1cc3d3d69" name="tests/Cipher_gcm_siv_empty.phpt" role="test" />
+   <file md5sum="44b980febfa2d150124f91c60d2e69fa" name="tests/Cipher_getAlgorithmName_basic.phpt" role="test" />
+   <file md5sum="12f89f527afa21ab320923705ec6f805" name="tests/Cipher_getAlgorithms_all_basic.phpt" role="test" />
+   <file md5sum="cc2b926fc939492e4464d4b020400f8f" name="tests/Cipher_getAlgorithms_ccm_basic.phpt" role="test" />
+   <file md5sum="76890302111d912eca915f532abc9f7a" name="tests/Cipher_getBlockSize_basic.phpt" role="test" />
+   <file md5sum="b9441d244747b3c56c138b4146e6a95b" name="tests/Cipher_getIVLength_basic.phpt" role="test" />
+   <file md5sum="fcc427fb3b515a0c6e678dbd07bb1238" name="tests/Cipher_getKeyLength_basic.phpt" role="test" />
+   <file md5sum="a9cb9fbf14c0938439ea40bf5bb0552c" name="tests/Cipher_getMode_basic.phpt" role="test" />
+   <file md5sum="4aa2eddda4694f804a4c1d2b5a379865" name="tests/Cipher_getTag_ccm_basic.phpt" role="test" />
+   <file md5sum="2d5eba5b6157158a340ddf202f54ab21" name="tests/Cipher_getTag_gcm_basic.phpt" role="test" />
+   <file md5sum="7ab2ba8217347ac46ea935ea59ae0fe2" name="tests/Cipher_hasAlgorithm_basic.phpt" role="test" />
+   <file md5sum="792fa6c67637295cd05eab905d04da9c" name="tests/Cipher_hasMode_basic.phpt" role="test" />
+   <file md5sum="092074c7cfb25fb421db1d02169be04e" name="tests/Cipher_setAAD_ccm_basic.phpt" role="test" />
+   <file md5sum="c23c19eaf74966fbd77b27f0de1a2acd" name="tests/Cipher_setAAD_gcm_basic.phpt" role="test" />
+   <file md5sum="73a4d22d23c8e1963719fe95a19e888e" name="tests/Cipher_setTagLength_ccm_basic.phpt" role="test" />
+   <file md5sum="fad5f6f6d1a078166971e2a0b1e16518" name="tests/Cipher_setTagLength_gcm_basic.phpt" role="test" />
+   <file md5sum="d983b4de23007311ea7cdced97d2b674" name="tests/Cipher_setTag_ccm_basic.phpt" role="test" />
+   <file md5sum="a4e0cf894d9c88dbbdb5eb7e5974a877" name="tests/Cipher_setTag_gcm_basic.phpt" role="test" />
+   <file md5sum="587211444586ddf4f0a4d737ef98c12f" name="tests/Cipher_stream_ciphers.phpt" role="test" />
+   <file md5sum="6f6ddb7aaee40b16f7dc97ae38a0cbd2" name="tests/CryptoException_getOpenSSLErrors_basic.phpt" role="test" />
+   <file md5sum="5829a4c50da5cc5d637bbc8b4033943c" name="tests/CryptoException_getOpenSSLErrors_cipher.phpt" role="test" />
+   <file md5sum="41fb594c0154757895f4f37d565d0ab3" name="tests/DomainParameters_basic.phpt" role="test" />
+   <file md5sum="9536ee1faf9587fd7c769451fc304038" name="tests/Encapsulation_basic.phpt" role="test" />
+   <file md5sum="ad61e7a232eabbcc1096b6101c679d14" name="tests/Hash___callStatic_basic.phpt" role="test" />
+   <file md5sum="1b92a18f68980dd29f447a1466efd3b7" name="tests/Hash___clone_basic.phpt" role="test" />
+   <file md5sum="504c525cf439b8290e4b85686ee64808" name="tests/Hash___clone_early.phpt" role="test" />
+   <file md5sum="b3c812cc61bf44d35872ae2dd0044e8d" name="tests/Hash___construct_basic.phpt" role="test" />
+   <file md5sum="172be4f5175ee5ac77e6013faab1bc74" name="tests/Hash_digest_basic.phpt" role="test" />
+   <file md5sum="e8eabd3ea0ba11b2c78a61e3ddecd269" name="tests/Hash_getAlgorithmName_basic.phpt" role="test" />
+   <file md5sum="176b9329085e829f7b9739fcc9cdbf0c" name="tests/Hash_getAlgorithms_basic.phpt" role="test" />
+   <file md5sum="7301243832dbda4b1b788c67af8842cb" name="tests/Hash_getBlockSize_basic.phpt" role="test" />
+   <file md5sum="8c2c8c9d81ae9b6ce4f4a879a2a54d30" name="tests/Hash_getSize_basic.phpt" role="test" />
+   <file md5sum="7ece3e88ecf4d9c6b67a030495683df0" name="tests/Hash_hasAlgorithm_basic.phpt" role="test" />
+   <file md5sum="9e90607a638b112ff13da6f77a718de3" name="tests/Hash_hexdigest_basic.phpt" role="test" />
+   <file md5sum="59991bbec6d109cd8460ae12cab260b6" name="tests/Hash_update_basic.phpt" role="test" />
+   <file md5sum="a23158f035506a49def42200e78c2850" name="tests/KDF___clone_basic.phpt" role="test" />
+   <file md5sum="71e1dd5c16592f90da1fff51167df219" name="tests/KDF___construct_basic.phpt" role="test" />
+   <file md5sum="cec7559ad37056f051cda10d0324a29e" name="tests/KDF_derive_argon2.phpt" role="test" />
+   <file md5sum="348554e5e55dfa9a7a3402c781792502" name="tests/KDF_derive_basic.phpt" role="test" />
+   <file md5sum="6c89792ecbb366e2bfcb93d41dcd498f" name="tests/KDF_derive_hkdf.phpt" role="test" />
+   <file md5sum="db665a4ea0a5e8845969d7385396df53" name="tests/KDF_derive_length_high.phpt" role="test" />
+   <file md5sum="9f916d83e597d28fbc0fbed99d77727e" name="tests/KDF_derive_pbkdf2.phpt" role="test" />
+   <file md5sum="81173fb46366f6f095f90b88dcbac285" name="tests/KDF_derive_scrypt.phpt" role="test" />
+   <file md5sum="1f05762fe90744768a6750f3f3df2e17" name="tests/KDF_getAlgorithmName_basic.phpt" role="test" />
+   <file md5sum="8cc02f34738a939c769df483d8623d0f" name="tests/KDF_getAlgorithms_basic.phpt" role="test" />
+   <file md5sum="04e5d62dcb53befb93ce035fdf40a177" name="tests/KDF_hasAlgorithm_basic.phpt" role="test" />
+   <file md5sum="82b77dda3a1d59a24c999fd361ea0750" name="tests/MAC___clone_basic.phpt" role="test" />
+   <file md5sum="24e16a01dc9f9be158a76d3724f4e3a2" name="tests/MAC___clone_gmac.phpt" role="test" />
+   <file md5sum="acea6c7650cbd1548e762ae611cd20e2" name="tests/MAC___construct_basic.phpt" role="test" />
+   <file md5sum="978f6721e302cad9f665ae60b90bb6d6" name="tests/MAC___construct_params.phpt" role="test" />
+   <file md5sum="0e9bf57c629081fb0b435d1ee3b11ec0" name="tests/MAC_digest_basic.phpt" role="test" />
+   <file md5sum="2dcaee56d6abd8e670ae64e74942edc9" name="tests/MAC_digest_finalized.phpt" role="test" />
+   <file md5sum="e6a46d1ae08eadcf5cc4bf98e47c5e42" name="tests/MAC_digest_gmac.phpt" role="test" />
+   <file md5sum="eb98f5ca4f93accbdf17f24ad70067d4" name="tests/MAC_digest_kmac.phpt" role="test" />
+   <file md5sum="9a08a3bc427324af597b8336e1d232c0" name="tests/MAC_digest_poly1305.phpt" role="test" />
+   <file md5sum="dcfed757385ca1ae25f87516ee87a848" name="tests/MAC_digest_siphash.phpt" role="test" />
+   <file md5sum="8ce9b14a898f25444930e5a9355f2611" name="tests/MAC_getAlgorithmName_basic.phpt" role="test" />
+   <file md5sum="c0398f8704b214a66922331f758b62cd" name="tests/MAC_getAlgorithms_basic.phpt" role="test" />
+   <file md5sum="bd805803c3abaedebaa2df17d787855e" name="tests/MAC_getBlockSize_basic.phpt" role="test" />
+   <file md5sum="42066d8134b951e50eaba481e665d396" name="tests/MAC_getSize_basic.phpt" role="test" />
+   <file md5sum="88db6fbb3186c04e66c89abac6536c2c" name="tests/MAC_hasAlgorithm_basic.phpt" role="test" />
+   <file md5sum="e4e86c507015ed7a8d85ae739d97dd08" name="tests/MAC_hexdigest_basic.phpt" role="test" />
+   <file md5sum="d485dfa60c43901f7511342da9bc32d4" name="tests/MAC_update_basic.phpt" role="test" />
+   <file md5sum="f5f436533c2cf206579f354d59df0411" name="tests/OpenSSLError_readonly.phpt" role="test" />
+   <file md5sum="61902a408ace97992e42a4f2127c9e4f" name="tests/PKey_basic.phpt" role="test" />
+   <file md5sum="77e8606f9675af82f3b186061e36ee78" name="tests/PKey_check_invalid.phpt" role="test" />
+   <file md5sum="46f0ec93fc91ea767539115ba8769e45" name="tests/PKey_getAlgorithms_basic.phpt" role="test" />
+   <file md5sum="024caff3ce6f9b09ddf1408f89981e7f" name="tests/PKey_getParam_basic.phpt" role="test" />
+   <file md5sum="db82d0be8a02fc6bed790ab6d6ae3a13" name="tests/PKey_getParams_basic.phpt" role="test" />
+   <file md5sum="2ff221def3cb299c7cbd9c02e6736b81" name="tests/PKey_hasAlgorithm_basic.phpt" role="test" />
+   <file md5sum="f570baa7ec57062298491796e110d78c" name="tests/PKey_load_open_basedir.phpt" role="test" />
+   <file md5sum="707590deb3c44166b2b55cfc216a27a5" name="tests/PKey_load_open_basedir_uri.phpt" role="test" />
+   <file md5sum="3d4f3363d4a790bba562c0cb993cdf6d" name="tests/PKey_post_quantum.phpt" role="test" />
+   <file md5sum="357b5280ba72cabe12939ac3cee7ff0b" name="tests/Param_constants.phpt" role="test" />
+   <file md5sum="9847c5824613c19c321042b5631b90f6" name="tests/PrivateKey_decrypt_implicit_rejection.phpt" role="test" />
+   <file md5sum="b6d0fa45ae46f28e83a1d0c3237601b3" name="tests/PrivateKey_derive_basic.phpt" role="test" />
+   <file md5sum="cb2a016446aebb9c223661a61a95e842" name="tests/PrivateKey_derive_errors.phpt" role="test" />
+   <file md5sum="91ce4d2cfecba2b8e547055a01983d06" name="tests/PrivateKey_derive_length_high.phpt" role="test" />
+   <file md5sum="d583de6441cee37efa8947df4c187836" name="tests/PrivateKey_fromParams_basic.phpt" role="test" />
+   <file md5sum="6665794b2847f143fe37174a6dc64073" name="tests/PrivateKey_fromString_basic.phpt" role="test" />
+   <file md5sum="88944d7454863e6c5a5462448f5f0bfa" name="tests/PrivateKey_fromString_passphrase.phpt" role="test" />
+   <file md5sum="0361329e6ae81108474d1fda59a676d0" name="tests/PrivateKey_generate_basic.phpt" role="test" />
+   <file md5sum="31d6dcac946c698a87d3b8977c372c29" name="tests/PrivateKey_getPublicKey_basic.phpt" role="test" />
+   <file md5sum="5dd3f5a9a2d0ddfcb2adf2cb3d5f8d6e" name="tests/PrivateKey_load_basic.phpt" role="test" />
+   <file md5sum="364fd1292b331626a9d61b1dd56b5b59" name="tests/PrivateKey_sign_basic.phpt" role="test" />
+   <file md5sum="a5bf04947c51e8a00916930787d9a9da" name="tests/PrivateKey_sign_ecdsa_deterministic.phpt" role="test" />
+   <file md5sum="e276fabc689bb2c3e1601fe122a9e74e" name="tests/PrivateKey_sign_eddsa_instance.phpt" role="test" />
+   <file md5sum="0c72f17e499e6ab5edc804fe38c57fb8" name="tests/PrivateKey_sign_errors.phpt" role="test" />
+   <file md5sum="6a24834b63686e47d90f19fc29b8ff0f" name="tests/PrivateKey_sign_post_quantum.phpt" role="test" />
+   <file md5sum="81697f6d45e8832db6ad88b49966596a" name="tests/PrivateKey_sign_rsa_pss.phpt" role="test" />
+   <file md5sum="9cce83211ac78443c9e8a81b9309b335" name="tests/PrivateKey_toPEM_basic.phpt" role="test" />
+   <file md5sum="b22122fb4232f4430260a97436d9a760" name="tests/PublicKey_basic.phpt" role="test" />
+   <file md5sum="114f076be999d17729d21b9be11e8124" name="tests/PublicKey_encapsulate_basic.phpt" role="test" />
+   <file md5sum="ac06841ea824d0fda5cff80a5e7e7654" name="tests/PublicKey_encapsulate_dhkem.phpt" role="test" />
+   <file md5sum="0a1ee06bb29e78593e10c0ebf912a9ac" name="tests/PublicKey_encapsulate_errors.phpt" role="test" />
+   <file md5sum="52502aea36f867d1ca666dcaf174097a" name="tests/PublicKey_encapsulate_ml_kem.phpt" role="test" />
+   <file md5sum="849031ad6676d42786dd84e24cd82199" name="tests/PublicKey_encrypt_basic.phpt" role="test" />
+   <file md5sum="a539f1b3306e546229585809d5564058" name="tests/PublicKey_encrypt_errors.phpt" role="test" />
+   <file md5sum="240ae573366cf45245f7abf3a512e81d" name="tests/PublicKey_verify_invalid.phpt" role="test" />
+   <file md5sum="1954b83ab184ec03cf800a0b22042246" name="tests/Rand_cleanup_basic.phpt" role="test" />
+   <file md5sum="a2addf67c611f1ddd7e93edcf5131e7b" name="tests/Rand_file_errors.phpt" role="test" />
+   <file md5sum="e53c8200e19f3fa2659dad4fa9f2e84a" name="tests/Rand_file_open_basedir.phpt" role="test" />
+   <file md5sum="cf2642caf00b64b9b340083bf93fd75f" name="tests/Rand_generate_basic.phpt" role="test" />
+   <file md5sum="7114bc773b86a84ec00f3181a472e581" name="tests/Rand_loadFile_basic.phpt" role="test" />
+   <file md5sum="f01db4361543fdfc2bbfd688ae18a695" name="tests/Rand_seed_basic.phpt" role="test" />
+   <file md5sum="a589dfda8f16604240a42b800dbb790c" name="tests/Rand_writeFile_basic.phpt" role="test" />
+   <file md5sum="cc7b613ed8dad81d66d08b1b84a55f5e" name="tests/algorithm_name_unchanged.phpt" role="test" />
+   <file md5sum="dcf9e8449926746baaa1cb186045438b" name="tests/final.phpt" role="test" />
+   <file md5sum="e06aad7ad0587e46296357be22d5ae38" name="tests/serialize.phpt" role="test" />
+   <file md5sum="201a3596d0d321dd1a8765d82f1ed24b" name="tests/stream_error_action_restore.phpt" role="test" />
+   <file md5sum="e773ee43a34d9b5fb416b73371ce0af4" name="tests/stream_errors_api.phpt" role="test" />
+   <file md5sum="a9283a115c33f257f82f8faeb509554d" name="tests/stream_file_errors.phpt" role="test" />
+   <file md5sum="6a2f53fca2149c0b75ce603ed0255664" name="tests/stream_file_plain_include.phpt" role="test" />
+   <file md5sum="42e23805f4877681acc4bb60b263f150" name="tests/stream_file_plain_open.phpt" role="test" />
+   <file md5sum="349ef1244fdff0bd999a9d75fb1d3b83" name="tests/stream_file_plain_read.phpt" role="test" />
+   <file md5sum="21233f37bddc84e80ddc5cb427a435b1" name="tests/stream_file_plain_seek.phpt" role="test" />
+   <file md5sum="3d53bbe615acc4091d268c9fc0d1344b" name="tests/stream_file_plain_write.phpt" role="test" />
+   <file md5sum="9ecb09d15c204b2c9450b88478d478d0" name="tests/stream_file_seek_offset_high.phpt" role="test" />
+   <file md5sum="3a88ff7daf3c0eea1b146f591de33fcb" name="tests/stream_filters_cipher_aead.phpt" role="test" />
+   <file md5sum="13b4115e7b5b772be336372a792aac02" name="tests/stream_filters_cipher_cbc_dec_failed.phpt" role="test" />
+   <file md5sum="bfffeb5e2f5acd3f6a988309e729d9e0" name="tests/stream_filters_cipher_cbc_dec_read.phpt" role="test" />
+   <file md5sum="943024396090a4868584192ae4b97227" name="tests/stream_filters_cipher_cbc_dec_write.phpt" role="test" />
+   <file md5sum="9cadcf1702a96af9c80441fab5701738" name="tests/stream_filters_cipher_cbc_enc_read.phpt" role="test" />
+   <file md5sum="ba11415370265de01521ab05eb161148" name="tests/stream_filters_cipher_cbc_enc_write.phpt" role="test" />
+   <file md5sum="9e89f9d608983d09ce9b6b8c75b73f14" name="tests/stream_filters_cipher_ccm_error.phpt" role="test" />
+   <file md5sum="0e95650dc61d5bdf4d9f1c875126c27f" name="tests/stream_filters_cipher_gcm_dec_failed.phpt" role="test" />
+   <file md5sum="1784fcab822dcd48af0e05427e3dafce" name="tests/stream_filters_cipher_gcm_dec_flush.phpt" role="test" />
+   <file md5sum="b14d495515da68b61f4f5049ce16bc81" name="tests/stream_filters_cipher_gcm_dec_read.phpt" role="test" />
+   <file md5sum="ececf7f309c7263d1a8cdf8990f2e8a7" name="tests/stream_filters_cipher_gcm_dec_write.phpt" role="test" />
+   <file md5sum="2e8047abaef0b14bffe492f4371d0bd4" name="tests/stream_filters_cipher_gcm_enc_read.phpt" role="test" />
+   <file md5sum="196da27d51d8cb9eed002c4bd6ca2362" name="tests/stream_filters_cipher_gcm_enc_write.phpt" role="test" />
+   <file md5sum="d71376d86170bf6a80bbe1fdfdd5994e" name="tests/stream_filters_cipher_gcm_siv_error.phpt" role="test" />
+   <file md5sum="f58a2c7e6c8ac25341e3d0deca72795c" name="tests/stream_filters_cipher_init_failed.phpt" role="test" />
+   <file md5sum="c9f90bd38e631abbba632f02ac75a99f" name="tests/stream_filters_type_unknown.phpt" role="test" />
+   <file md5sum="4a9f653f99c39aee03a52b77f3bbba8e" name="CREDITS" role="doc" />
+   <file md5sum="09a9313bfbcbd79653905138e76ef9e0" name="LICENSE" role="doc" />
+   <file md5sum="19faf95a70e40616d66bfab0517d783c" name="HISTORY.md" role="doc" />
+   <file md5sum="669003f0b97594b93176751563f35940" name="NEWS.md" role="doc" />
+   <file md5sum="b82c176af831beedb2cddcc8eb5eb3d2" name="README.md" role="doc" />
+   <file md5sum="64d16adbc0915e2541990873fd02ff08" name="TODO.md" role="doc" />
+   <file md5sum="ddbc778c123cfd06b5028cf3d9627dae" name="config.m4" role="src" />
+   <file md5sum="effc7dac4313829d2fb3081afdc506c9" name="config.w32" role="src" />
+   <file md5sum="531e9e2fd0d71c42e9c4ab25552b98f0" name="php_crypto.h" role="src" />
+   <file md5sum="73a541e799181d11463d7b4a7e053681" name="php_crypto_base64.h" role="src" />
+   <file md5sum="e86b3d8f6aab19f896692e2ef2b9c87e" name="php_crypto_cipher.h" role="src" />
+   <file md5sum="ecc5363ed276382917cfbcc79b05c821" name="php_crypto_hash.h" role="src" />
+   <file md5sum="0a8285890b24efcb762e086e1d0f27e4" name="php_crypto_kdf.h" role="src" />
+   <file md5sum="c74cc405514d1a28358b6480376bca27" name="php_crypto_mac.h" role="src" />
+   <file md5sum="afd02235d1a9d4646459dda28ca1b159" name="php_crypto_object.h" role="src" />
+   <file md5sum="09b0418efd0cc150619a2a996f4fef50" name="php_crypto_params.h" role="src" />
+   <file md5sum="f5a61ba3c4bee276dde2996ffe0597c8" name="php_crypto_pkey.h" role="src" />
+   <file md5sum="75d636048872a8993f810df08daa16fb" name="php_crypto_rand.h" role="src" />
+   <file md5sum="0ae8803cd09d9a82f12b8186c9ff7c7b" name="php_crypto_stream.h" role="src" />
+   <file md5sum="26577ce5f64b94cfe6882de767d2303c" name="crypto.c" role="src" />
+   <file md5sum="10e99bd13a906a50bec0bafa6e074998" name="crypto_base64.c" role="src" />
+   <file md5sum="6e5d20a722eeff2a12d3749e003d0290" name="crypto_cipher.c" role="src" />
+   <file md5sum="c58322fc05be3eaf28702d5da1e640bf" name="crypto_hash.c" role="src" />
+   <file md5sum="a188a5236869e0ff2c72f4bbc811b939" name="crypto_kdf.c" role="src" />
+   <file md5sum="b293aa22f7e98a30364616cf535afb5b" name="crypto_mac.c" role="src" />
+   <file md5sum="95954fd2e47d9e848d5502757cbee314" name="crypto_object.c" role="src" />
+   <file md5sum="2913e708a59411a140b1b7fee6729195" name="crypto_params.c" role="src" />
+   <file md5sum="b2bd8ca2d3858b63d7fdc4c1737c953a" name="crypto_pkey.c" role="src" />
+   <file md5sum="7a322411464006d6857bd18042c94e3a" name="crypto_rand.c" role="src" />
+   <file md5sum="f89c5d0bd79fc3db01ba7afaf100bcf6" name="crypto_stream.c" role="src" />
+   <file md5sum="8b12c585a95a41a8bf00f645c54f2c5e" name="crypto.stub.php" role="src" />
+   <file md5sum="1974748d6b198a8842ad3ecebd56a50e" name="crypto_base64.stub.php" role="src" />
+   <file md5sum="ec09f2bb4abf08a4218bfe1ef9d3fdfd" name="crypto_cipher.stub.php" role="src" />
+   <file md5sum="2ce6beab5ce60285b57a6fd0d9eb8bf2" name="crypto_hash.stub.php" role="src" />
+   <file md5sum="4a1b2e4fc1d003deb15fd4fb90a72486" name="crypto_kdf.stub.php" role="src" />
+   <file md5sum="6d3e1e73bfa93bca9cb2c8f917e16d65" name="crypto_mac.stub.php" role="src" />
+   <file md5sum="8e9d8165059c85f80e5b776c82430f06" name="crypto_params.stub.php" role="src" />
+   <file md5sum="4e638c59021b79f2d3ed089c52ac2324" name="crypto_pkey.stub.php" role="src" />
+   <file md5sum="b1b6e9a18eb80604d03666fa27631dde" name="crypto_rand.stub.php" role="src" />
+   <file md5sum="df80beb99616a5b71f4c0ad49afdb540" name="crypto_arginfo.h" role="src" />
+   <file md5sum="b974035a34771afc1f5016e02f95cde2" name="crypto_base64_arginfo.h" role="src" />
+   <file md5sum="8a85b90f80f7425052f4653e5922bcc7" name="crypto_base64_legacy_arginfo.h" role="src" />
+   <file md5sum="c7f327451d798621e38e28bd86f1fe79" name="crypto_cipher_arginfo.h" role="src" />
+   <file md5sum="884e08360358ae2e39532ba0a0845aae" name="crypto_cipher_legacy_arginfo.h" role="src" />
+   <file md5sum="34d33fd7b28e16060a94f826a6f082aa" name="crypto_hash_arginfo.h" role="src" />
+   <file md5sum="3b33b5272e1109ae3c653cbe0983b9c6" name="crypto_hash_legacy_arginfo.h" role="src" />
+   <file md5sum="11a1a38893a6fb52a2e736653f8589bc" name="crypto_kdf_arginfo.h" role="src" />
+   <file md5sum="d07f324bacd5b4d3db5686fe2bfc2294" name="crypto_kdf_legacy_arginfo.h" role="src" />
+   <file md5sum="c6bd58f0906b8a37551ad8c995393cb9" name="crypto_legacy_arginfo.h" role="src" />
+   <file md5sum="fe73a8afb945aa836ee82134ae4be275" name="crypto_mac_arginfo.h" role="src" />
+   <file md5sum="05108bf34b22381d24938d8c06242861" name="crypto_mac_legacy_arginfo.h" role="src" />
+   <file md5sum="d75442a46952b90373dba3195fdd2e2b" name="crypto_params_arginfo.h" role="src" />
+   <file md5sum="e4c9a041eec19bce1459f142e26b58ab" name="crypto_params_legacy_arginfo.h" role="src" />
+   <file md5sum="3bd074b84a2db5f5d765401dfbda372f" name="crypto_pkey_arginfo.h" role="src" />
+   <file md5sum="c43597d0e436abf392df97e5a879b824" name="crypto_pkey_legacy_arginfo.h" role="src" />
+   <file md5sum="b4adb2baae6fac34cb3cb17f8629cdb1" name="crypto_rand_arginfo.h" role="src" />
+   <file md5sum="f28ee9c2eb15b33a6fd7aac3bd82033a" name="crypto_rand_legacy_arginfo.h" role="src" />
+  </dir>
+ </contents>
+ <dependencies>
+  <required>
+   <php>
+    <min>7.4.0</min>
+   </php>
+   <pearinstaller>
+    <min>1.4.0a1</min>
+   </pearinstaller>
+  </required>
+ </dependencies>
+ <providesextension>crypto</providesextension>
+ <extsrcrelease />
+ <changelog>
+  <release>
+   <date>2021-03-07</date>
+   <version>
+    <release>0.3.2</release>
+    <api>0.3.0</api>
+   </version>
+   <stability>
+    <release>devel</release>
+    <api>devel</api>
+   </stability>
+   <license uri="http://www.php.net/license">PHP 3.01</license>
+   <notes>
+* Fixed compatibility with PHP 8
+   </notes>
+  </release>
+  <release>
+   <date>2016-12-15</date>
+   <version>
+    <release>0.3.1</release>
+    <api>0.3.0</api>
+   </version>
+   <stability>
+    <release>devel</release>
+    <api>devel</api>
+   </stability>
+   <license uri="http://www.php.net/license">PHP 3.01</license>
+   <notes>
+* Fixed segfault on PHP 5 in setting KDF key length and PBKDF2 iterations
+   </notes>
+  </release>
+  <release>
+   <date>2016-12-14</date>
+   <version>
+    <release>0.3.0</release>
+    <api>0.3.0</api>
+   </version>
+   <stability>
+    <release>devel</release>
+    <api>devel</api>
+   </stability>
+   <license uri="http://www.php.net/license">PHP 3.01</license>
+   <notes>
+* Fixed compilation with OpenSSL 1.1 and PHP 7.1
+* Added KDF abstract class to be a parent for all key derivation function classes
+* Added PBKDF2 class extending KDF class and implementing PBKDF2
+* Renamed HashException code ALGORITHM_NOT_FOUND to HASH_ALGORITHM_NOT_FOUND
+* Renamed MACException code ALGORITHM_NOT_FOUND to MAC_ALGORITHM_NOT_FOUND
+   </notes>
+  </release>
+  <release>
+   <date>2015-11-25</date>
+   <version>
+    <release>0.2.2</release>
+    <api>0.2.0</api>
+   </version>
+   <stability>
+    <release>devel</release>
+    <api>devel</api>
+   </stability>
+   <license uri="http://www.php.net/license">PHP 3.01</license>
+   <notes>
+* Fixed missing CCM cipher algorithms with OpenSSL 1.0.1
+   </notes>
+  </release>
+  <release>
+   <date>2015-11-15</date>
+   <version>
+    <release>0.2.1</release>
+    <api>0.2.0</api>
+   </version>
+   <stability>
+    <release>devel</release>
+    <api>devel</api>
+   </stability>
+   <license uri="http://www.php.net/license">PHP 3.01</license>
+   <notes>
+* Fixed C89 compatibility issue in Base64
+   </notes>
+  </release>
+  <release>
+   <date>2015-11-15</date>
+   <version>
+    <release>0.2.0</release>
+    <api>0.2.0</api>
+   </version>
+   <stability>
+    <release>devel</release>
+    <api>devel</api>
+   </stability>
+   <license uri="http://www.php.net/license">PHP 3.01</license>
+   <notes>
+* Support for PHP 7
+* Added Crypto stream BIO wrapper
+* Improved error handling
+* Added an integer overflow checking
+* Removed Algorithm class and AlogirithmException class
+* Introduced a MAC class as a subclass of Hash and parent of HMAC and CMAC
+* Added MACException class subclassing HashException
+* Fixed HMAC and CMAC implementation and added key param to constructor
+* Fixed and tested CCM mode
+* Added new error code for failed tag verification (TAG_VERIFY_FAILED)
+* Add setTagLength Cipher method replacing length param in getTag
+* Removed Rand::egd
+* Created a complete API documentation
+   </notes>
+  </release>
+  <release>
+   <date>2014-01-04</date>
+   <version>
+    <release>0.1.1</release>
+    <api>0.1.0</api>
+   </version>
+   <stability>
+    <release>devel</release>
+    <api>devel</api>
+   </stability>
+   <license uri="http://www.php.net/license">PHP 3.01</license>
+   <notes>
+* Added linking of openssl shared lib to the config.m4
+* Fixed buffer overflow in Base64 encoding
+   </notes>
+  </release>
+  <release>
+   <date>2014-01-01</date>
+   <version>
+    <release>0.1.0</release>
+    <api>0.1.0</api>
+   </version>
+   <stability>
+    <release>devel</release>
+    <api>devel</api>
+   </stability>
+   <license uri="http://www.php.net/license">PHP 3.01</license>
+   <notes>
+* Incremental cipher decryption and encryption
+* Support for authenticated encryption and decryption (GCM and CCM modes)
+* Incremental hash creation
+* Methods for retrieving informations about cipher and hash algorithms
+* HMAC and CMAC creation
+* Random numbers API including seeding and saving/loading PRNG state
+* Incremental Base64 decoding and encoding
+   </notes>
+  </release>
+ </changelog>
+</package>
